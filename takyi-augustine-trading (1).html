@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Takyi Augustine Trading Enterprise – Motorcycles, Maintenance & Repair | Wenchi, Ghana</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#c0000a;--red-dark:#8b0007;--red-light:#e8000c;--white:#fff;--off:#f5f5f5;--lgrey:#e8e8e8;--mgrey:#999;--dgrey:#444;--black:#111;--topbar:#1a1a1a}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;color:var(--black);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:'Source Sans 3',sans-serif}
+ul{list-style:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* TOPBAR */
+.topbar{background:var(--topbar);color:#ccc;font-size:.78rem;padding:.45rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.topbar-left{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.topbar-social{display:inline-flex;align-items:center;gap:7px;background:#3b5998;color:#fff;border-radius:4px;padding:3px 10px;font-size:.75rem;font-weight:600;transition:background .2s}
+.topbar-social:hover{background:#2d4373}
+
+/* HEADER */
+header{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.header-inner{max-width:1280px;margin:0 auto;padding:.75rem 2rem;display:flex;align-items:center;gap:2rem}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;cursor:pointer}
+.logo-badge{width:52px;height:52px;background:linear-gradient(135deg,var(--red),var(--red-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:#fff;box-shadow:0 4px 14px rgba(192,0,10,.4);flex-shrink:0}
+.logo-text-wrap{line-height:1.1}
+.logo-title{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;color:var(--black);letter-spacing:.5px;text-transform:uppercase}
+.logo-sub{font-size:.68rem;color:var(--mgrey);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+nav{flex:1;display:flex;justify-content:center}
+.nav-list{display:flex;gap:0;align-items:center}
+.nav-item{position:relative}
+.nav-link{display:block;padding:.9rem 1.1rem;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--dgrey);border-bottom:3px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.nav-link:hover,.nav-link.active{color:var(--red);border-bottom-color:var(--red)}
+.dropdown{position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--lgrey);border-top:3px solid var(--red);min-width:180px;box-shadow:0 6px 20px rgba(0,0,0,.1);opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s,transform .22s;z-index:100}
+.nav-item:hover .dropdown{opacity:1;pointer-events:all;transform:translateY(0)}
+.dropdown a{display:block;padding:.65rem 1.1rem;font-size:.85rem;color:var(--dgrey);border-bottom:1px solid var(--lgrey);transition:background .15s,color .15s;cursor:pointer}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a:hover{background:var(--off);color:var(--red)}
+.header-cta{background:var(--red);color:#fff;border:none;border-radius:5px;padding:.65rem 1.4rem;font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:background .2s;white-space:nowrap;flex-shrink:0}
+.header-cta:hover{background:var(--red-dark)}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;color:var(--black);flex-shrink:0}
+.mobile-nav{display:none;background:#fff;border-top:2px solid var(--red);padding:1rem 0}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:.75rem 2rem;font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:1px;text-transform:uppercase;color:var(--dgrey);border-bottom:1px solid var(--lgrey);cursor:pointer}
+.mobile-nav a:hover{color:var(--red);background:var(--off)}
+
+/* PAGES */
+.page{display:none;animation:pgFade .3s ease}
+.page.active{display:block}
+@keyframes pgFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO SLIDER */
+.hero{position:relative;height:520px;overflow:hidden;background:#111}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:center}
+.slide.active{opacity:1}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.45)}
+.slide-content{position:relative;z-index:2;padding:0 5rem;max-width:650px}
+.slide-tag{display:inline-block;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:1rem}
+.slide-h1{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:.9rem;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.slide-h1 span{color:var(--red)}
+.slide-p{color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.65;margin-bottom:1.75rem}
+.slide-btn{display:inline-block;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:.85rem 2.2rem;border-radius:4px;border:none;transition:background .2s,transform .2s}
+.slide-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+.slide-moto{position:absolute;right:4%;bottom:0;z-index:3;width:min(400px,40%);filter:drop-shadow(-10px 0 30px rgba(192,0,10,.3))}
+.slider-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);border:2px solid rgba(255,255,255,.6);cursor:pointer;transition:background .2s}
+.dot.active{background:var(--red);border-color:var(--red)}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(192,0,10,.75);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.slider-arrow:hover{background:var(--red)}
+.slider-arrow.prev{left:1.5rem}
+.slider-arrow.next{right:1.5rem}
+
+/* PRODUCT CAROUSEL */
+.carousel-section{background:var(--off);padding:1.25rem 0;border-bottom:1px solid var(--lgrey);overflow:hidden}
+.carousel-track{display:flex;gap:1.5rem;padding:0 2rem;animation:scroll 30s linear infinite;width:max-content}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.carousel-track:hover{animation-play-state:paused}
+.car-item{flex-shrink:0;width:150px;height:110px;background:#fff;border-radius:8px;border:1px solid var(--lgrey);display:flex;align-items:center;justify-content:center;padding:.75rem;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.car-item img{width:100%;height:100%;object-fit:contain}
+
+/* ABOUT STRIP */
+.about-strip{padding:3.5rem 2rem;background:#fff;border-bottom:1px solid var(--lgrey)}
+.about-inner{max-width:1280px;margin:0 auto;display:flex;gap:4rem;align-items:center;flex-wrap:wrap}
+.about-left{flex:1;min-width:280px}
+.about-left h2{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--black);margin-bottom:.3rem}
+.about-left h2 span{color:var(--red)}
+.tagline{font-size:.78rem;color:var(--mgrey);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;padding-bottom:1rem;border-bottom:2px solid var(--red);display:inline-block}
+.about-left p{color:var(--dgrey);line-height:1.75;font-size:.95rem;margin-bottom:1rem}
+.about-right{flex:1;min-width:260px;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sbox{background:var(--off);border:1px solid var(--lgrey);border-left:4px solid var(--red);border-radius:5px;padding:1.25rem;transition:box-shadow .2s,transform .2s}
+.sbox:hover{box-shadow:0 6px 20px rgba(192,0,10,.12);transform:translateY(-3px)}
+.sbox-icon{font-size:1.8rem;margin-bottom:.5rem}
+.sbox-title{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;color:var(--black);margin-bottom:.25rem}
+.sbox-desc{font-size:.8rem;color:var(--mgrey);line-height:1.5}
+
+/* SERVICES SECTION */
+.services-section{background:var(--off);padding:3.5rem 2rem;border-top:1px solid var(--lgrey)}
+.section-head{text-align:center;margin-bottom:2.5rem}
+.section-head h2{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--black)}
+.section-head h2 span{color:var(--red)}
+.underline{width:60px;height:3px;background:var(--red);margin:.6rem auto 0}
+.section-head p{color:var(--mgrey);font-size:.9rem;margin-top:.75rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;max-width:1280px;margin:0 auto}
+.svc-card{background:#fff;border:1px solid var(--lgrey);border-radius:6px;padding:2rem 1.5rem;text-align:center;transition:border-color .2s,box-shadow .2s,transform .2s}
+.svc-card:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(192,0,10,.1);transform:translateY(-4px)}
+.svc-icon{width:64px;height:64px;border-radius:50%;background:rgba(192,0,10,.08);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;border:2px solid rgba(192,0,10,.2)}
+.svc-title{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:var(--black);margin-bottom:.5rem}
+.svc-desc{font-size:.84rem;color:var(--mgrey);line-height:1.6}
+
+/* MOTORCYCLES GRID */
+.motos-section{padding:3.5rem 2rem;background:#fff}
+.motos-inner{max-width:1280px;margin:0 auto}
+.motos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem}
+.mcard{background:#fff;border:1px solid var(--lgrey);border-radius:6px;overflow:hidden;transition:box-shadow .25s,transform .25s;cursor:pointer}
+.mcard:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-5px)}
+.mcard-img{position:relative;height:200px;background:var(--off);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mcard-img img{width:100%;height:100%;object-fit:contain;transition:transform .4s;padding:1rem}
+.mcard:hover .mcard-img img{transform:scale(1.06)}
+.mcard-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.mcard-price{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.78);color:#fff;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;padding:3px 10px;border-radius:3px}
+.mcard-body{padding:1rem}
+.mcard-name{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:.5rem;color:var(--black)}
+.mcard-specs{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;margin-bottom:.75rem}
+.mcs{font-size:.74rem;color:var(--mgrey);display:flex;gap:4px;align-items:center}
+.mcs strong{color:var(--dgrey);font-weight:500}
+.mcard-foot{display:flex;gap:8px}
+.btn-view{flex:1;background:transparent;border:1.5px solid var(--red);color:var(--red);border-radius:4px;padding:8px;font-size:.8rem;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.btn-view:hover{background:var(--red);color:#fff}
+.btn-wa-sm{background:#25d366;border:none;color:#fff;border-radius:4px;padding:8px 12px;font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:5px;transition:background .2s}
+.btn-wa-sm:hover{background:#128c7e}
+
+/* FILTER BAR */
+.filter-bar{background:var(--off);border-bottom:1px solid var(--lgrey);border-top:1px solid var(--lgrey);padding:.85rem 2rem;position:sticky;top:80px;z-index:50}
+.filter-inner{max-width:1280px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fi{background:#fff;border:1px solid #ccc;color:var(--dgrey);border-radius:4px;padding:7px 11px;font-size:.82rem;font-family:'Source Sans 3',sans-serif;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--red)}
+.fi-search{flex:1;min-width:180px}
+.fi-search::placeholder{color:#aaa}
+.fi-reset{background:var(--red);border:none;color:#fff;border-radius:4px;padding:7px 16px;font-size:.82rem;font-weight:700}
+.fi-reset:hover{background:var(--red-dark)}
+.fi-count{font-size:.8rem;color:var(--mgrey);margin-left:auto}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .28s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:8px;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;animation:mUp .3s ease}
+@keyframes mUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-topbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--red);padding:.8rem 1.2rem;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.modal-topbar h3{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--black)}
+.modal-x{background:var(--red);border:none;color:#fff;border-radius:4px;width:32px;height:32px;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.modal-gal{display:grid;grid-template-columns:3fr 1fr;gap:8px;padding:1.2rem}
+.modal-main-img{border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--off);display:flex;align-items:center;justify-content:center}
+.modal-main-img img{width:100%;height:100%;object-fit:contain;padding:.5rem}
+.modal-thumbs{display:flex;flex-direction:column;gap:8px}
+.modal-thumb{border-radius:5px;overflow:hidden;flex:1;border:2px solid transparent;cursor:pointer;transition:border-color .2s;background:var(--off);display:flex;align-items:center;justify-content:center}
+.modal-thumb:hover,.modal-thumb.on{border-color:var(--red)}
+.modal-thumb img{width:100%;height:100%;object-fit:contain;padding:.25rem}
+.modal-body{padding:0 1.2rem 1.2rem}
+.modal-name{font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:var(--black);margin-bottom:.2rem}
+.modal-price{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--red);margin-bottom:1.1rem}
+.modal-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1.2rem}
+.msp{background:var(--off);border:1px solid var(--lgrey);border-radius:5px;padding:.65rem;text-align:center}
+.msp-l{font-size:.62rem;color:var(--mgrey);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.msp-v{font-size:.88rem;font-weight:600;color:var(--dgrey)}
+.modal-stitle{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin:1.1rem 0 .5rem;border-bottom:2px solid var(--lgrey);padding-bottom:.4rem}
+.modal-desc-text{font-size:.88rem;color:var(--dgrey);line-height:1.75}
+.modal-tags{display:flex;flex-wrap:wrap;gap:6px;margin:.8rem 0}
+.mtag{background:rgba(192,0,10,.07);border:1px solid rgba(192,0,10,.2);border-radius:3px;padding:3px 10px;font-size:.74rem;color:var(--red)}
+.modal-seller{background:var(--off);border:1px solid var(--lgrey);border-radius:6px;padding:1rem 1.2rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:1rem}
+.sell-logo{width:44px;height:44px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;flex-shrink:0}
+.sell-name{font-weight:700;font-size:.95rem;margin-bottom:2px}
+.sell-phone{font-size:.82rem;color:var(--mgrey)}
+.btn-wa-lg{background:#25d366;border:none;color:#fff;border-radius:5px;padding:10px 20px;font-size:.87rem;font-weight:700;display:flex;align-items:center;gap:7px;transition:background .2s}
+.btn-wa-lg:hover{background:#128c7e}
+.btn-call-lg{background:var(--red);border:none;color:#fff;border-radius:5px;padding:10px 18px;font-size:.87rem;font-weight:700;display:flex;align-items:center;gap:7px;transition:background .2s}
+.btn-call-lg:hover{background:var(--red-dark)}
+
+/* PAGE HEADERS */
+.pg-header{background:linear-gradient(135deg,var(--black) 0%,#2d0004 100%);padding:2.5rem 2rem;border-bottom:3px solid var(--red)}
+.pg-header-inner{max-width:1280px;margin:0 auto}
+.pg-header h1{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:.3rem;letter-spacing:1px}
+.pg-header p{color:rgba(255,255,255,.65);font-size:.88rem}
+.breadcrumb{font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:.5rem}
+.breadcrumb span{color:var(--red)}
+
+/* ABOUT PAGE */
+.about-wrap{max-width:1280px;margin:0 auto;padding:3rem 2rem}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-bottom:3rem}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.about-imgs img{border-radius:6px;width:100%;height:160px;object-fit:contain;background:var(--off);padding:.5rem}
+.about-imgs img:first-child{grid-column:span 2;height:220px}
+.about-text h2{font-family:'Oswald',sans-serif;font-size:1.8rem;font-weight:700;color:var(--black);margin-bottom:.75rem}
+.about-text h2 span{color:var(--red)}
+.about-text p{color:var(--dgrey);line-height:1.8;font-size:.93rem;margin-bottom:.9rem}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.stat-box{text-align:center;background:var(--off);border-left:4px solid var(--red);border-radius:4px;padding:1.25rem}
+.stat-box-n{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:var(--red);line-height:1}
+.stat-box-l{font-size:.75rem;color:var(--mgrey);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* CONTACT PAGE */
+.contact-wrap{max-width:1100px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-col h3{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;color:var(--black);margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--red)}
+.c-info-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--lgrey)}
+.c-info-item:last-of-type{border-bottom:none}
+.c-info-icon{width:40px;height:40px;background:var(--red);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:#fff}
+.c-info-label{font-size:.68rem;color:var(--mgrey);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.c-info-val{font-size:.93rem;font-weight:600;color:var(--black)}
+.c-info-val a{color:var(--red)}
+.hours-table .hr{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--lgrey);font-size:.87rem}
+.hours-table .hr:last-child{border-bottom:none}
+.hr-day{color:var(--mgrey)}
+.hr-time{color:green;font-weight:600}
+.hr-closed{color:var(--red);font-weight:600}
+.wa-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;border:none;border-radius:6px;padding:13px;font-size:.95rem;font-weight:700;width:100%;margin-top:1.25rem;transition:background .2s}
+.wa-cta:hover{background:#128c7e}
+.contact-form input,.contact-form textarea{width:100%;background:var(--off);border:1px solid #ccc;border-radius:5px;padding:.75rem 1rem;font-family:'Source Sans 3',sans-serif;font-size:.87rem;outline:none;transition:border-color .2s;margin-bottom:.75rem;color:var(--black)}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--red)}
+.contact-form textarea{height:100px;resize:none}
+.submit-btn{background:var(--red);color:#fff;border:none;border-radius:5px;padding:.85rem;font-size:.9rem;font-weight:700;width:100%;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.submit-btn:hover{background:var(--red-dark)}
+
+/* LOCATION PAGE */
+.loc-wrap{max-width:1280px;margin:0 auto;padding:3rem 2rem}
+.loc-hq{background:#fff;border:2px solid var(--red);border-radius:8px;padding:1.75rem;margin-bottom:2rem;display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap}
+.loc-hq-badge{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:3px;margin-bottom:.75rem;display:inline-block}
+.loc-hq-name{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:var(--black);margin-bottom:.4rem}
+.loc-hq-addr{font-size:.9rem;color:var(--dgrey);margin-bottom:.3rem}
+.loc-hq-meta{font-size:.82rem;color:var(--mgrey)}
+.loc-hq-actions{display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap}
+.btn-dir{background:var(--red);color:#fff;border:none;border-radius:5px;padding:.7rem 1.4rem;font-size:.85rem;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:background .2s}
+.btn-dir:hover{background:var(--red-dark)}
+.btn-dir-outline{background:transparent;border:1.5px solid var(--red);color:var(--red);border-radius:5px;padding:.7rem 1.4rem;font-size:.85rem;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:7px;transition:all .2s}
+.btn-dir-outline:hover{background:var(--red);color:#fff}
+.map-embed{border-radius:8px;overflow:hidden;border:1px solid var(--lgrey);margin-bottom:2rem;height:420px}
+.map-embed iframe{width:100%;height:100%;border:0;display:block}
+.branches-title{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:600;color:var(--black);margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:2px solid var(--red)}
+.branches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.branch-card{background:#fff;border:1px solid var(--lgrey);border-radius:6px;padding:1.25rem;position:relative;transition:border-color .2s}
+.branch-card:hover,.branch-card.hq{border-color:var(--red)}
+.branch-hq-tag{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:3px;text-transform:uppercase}
+.branch-city{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--black);margin-bottom:.25rem}
+.branch-addr{font-size:.83rem;color:var(--dgrey);line-height:1.55;margin-bottom:.3rem}
+.branch-region{font-size:.72rem;color:var(--mgrey);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.8rem}
+.btn-branch-dir{width:100%;background:var(--red);color:#fff;border:none;border-radius:4px;padding:8px;font-size:.8rem;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
+.btn-branch-dir:hover{background:var(--red-dark)}
+
+/* PRODUCTS PAGE */
+.products-grid-page{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;max-width:1280px;margin:0 auto;padding:2.5rem 2rem}
+.product-card-pg{background:#fff;border:1px solid var(--lgrey);border-radius:8px;overflow:hidden;text-align:center;transition:box-shadow .2s,transform .2s;cursor:pointer}
+.product-card-pg:hover{box-shadow:0 8px 24px rgba(192,0,10,.12);transform:translateY(-4px)}
+.product-card-pg img{width:100%;height:180px;object-fit:contain;background:var(--off);padding:1rem}
+.product-card-pg .pc-name{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;padding:.75rem;color:var(--black)}
+.product-card-pg .pc-btn{background:var(--red);color:#fff;border:none;border-radius:0 0 6px 6px;padding:.65rem;width:100%;font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.product-card-pg .pc-btn:hover{background:var(--red-dark)}
+
+/* SPARE PARTS PAGE */
+.spare-parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem;max-width:1280px;margin:0 auto;padding:2.5rem 2rem}
+.spare-card{background:#fff;border:1px solid var(--lgrey);border-radius:6px;padding:1.25rem;text-align:center;transition:border-color .2s,transform .2s}
+.spare-card:hover{border-color:var(--red);transform:translateY(-3px)}
+.spare-card-icon{font-size:2rem;margin-bottom:.6rem}
+.spare-card-name{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;color:var(--black);margin-bottom:.65rem}
+.spare-enq{background:var(--red);color:#fff;border:none;border-radius:4px;padding:6px 14px;font-size:.75rem;font-weight:700;transition:background .2s}
+.spare-enq:hover{background:var(--red-dark)}
+
+/* FOOTER */
+footer{background:var(--topbar);color:#bbb;margin-top:4rem}
+.footer-main{max-width:1280px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:1.8fr 1fr 1.2fr;gap:2.5rem}
+.footer-col h4{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.75rem;letter-spacing:1px;text-transform:uppercase;padding-bottom:.5rem;border-bottom:2px solid var(--red)}
+.footer-about p{font-size:.83rem;line-height:1.7;margin-bottom:1rem}
+.footer-fb{display:inline-flex;align-items:center;gap:8px;background:#3b5998;color:#fff;border-radius:4px;padding:6px 14px;font-size:.8rem;font-weight:600;transition:background .2s}
+.footer-fb:hover{background:#2d4373}
+.footer-col ul li{margin-bottom:.4rem}
+.footer-col ul li a{font-size:.83rem;color:#bbb;transition:color .2s;cursor:pointer}
+.footer-col ul li a:hover{color:var(--red)}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:.7rem}
+.footer-contact-item .icon{font-size:.95rem;flex-shrink:0;margin-top:1px;color:var(--red)}
+.footer-contact-item span{font-size:.82rem;line-height:1.5}
+.footer-bottom{border-top:1px solid #333;padding:1rem 2rem;text-align:center;font-size:.78rem;color:#666}
+
+/* AI CHAT */
+.ai-toggle{position:fixed;bottom:2rem;right:2rem;z-index:800;background:var(--red);border:none;color:#fff;border-radius:50px;padding:12px 20px;font-size:.85rem;font-weight:700;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:9px;box-shadow:0 6px 24px rgba(192,0,10,.45);animation:pulseR 2.5s infinite}
+@keyframes pulseR{0%,100%{box-shadow:0 6px 24px rgba(192,0,10,.45)}50%{box-shadow:0 6px 36px rgba(192,0,10,.75)}}
+.ai-box{position:fixed;bottom:80px;right:2rem;z-index:801;width:360px;background:#fff;border:1px solid var(--lgrey);border-top:3px solid var(--red);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;max-height:520px}
+.ai-box.open{display:flex}
+.ai-head{background:var(--red);padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.ai-head-l{display:flex;align-items:center;gap:10px}
+.ai-av{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.ai-name{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;color:#fff;letter-spacing:.5px}
+.ai-status{font-size:.68rem;color:rgba(255,255,255,.75)}
+.ai-xbtn{background:none;border:none;color:#fff;font-size:1.1rem;opacity:.8}
+.ai-xbtn:hover{opacity:1}
+.ai-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.65rem}
+.amsg{max-width:88%;padding:.6rem .9rem;border-radius:10px;font-size:.82rem;line-height:1.55}
+.amsg.bot{background:var(--off);border:1px solid var(--lgrey);align-self:flex-start;border-radius:3px 10px 10px 10px;color:var(--dgrey)}
+.amsg.user{background:var(--red);color:#fff;align-self:flex-end;border-radius:10px 3px 10px 10px}
+.ai-qrs{display:flex;flex-wrap:wrap;gap:5px;padding:0 .8rem .65rem}
+.ai-qr{background:#fff;border:1px solid var(--red);color:var(--red);border-radius:12px;padding:3px 9px;font-size:.72rem;font-family:'Source Sans 3',sans-serif;transition:all .15s}
+.ai-qr:hover{background:var(--red);color:#fff}
+.ai-inp-row{padding:.7rem;border-top:1px solid var(--lgrey);display:flex;gap:7px}
+.ai-inp{flex:1;background:var(--off);border:1px solid #ccc;color:var(--black);border-radius:5px;padding:7px 11px;font-size:.82rem;font-family:'Source Sans 3',sans-serif;outline:none;transition:border-color .2s}
+.ai-inp:focus{border-color:var(--red)}
+.ai-send{background:var(--red);border:none;color:#fff;border-radius:5px;padding:7px 13px;font-size:.95rem;transition:background .2s}
+.ai-send:hover{background:var(--red-dark)}
+
+@media(max-width:900px){
+  nav,.header-cta{display:none}
+  .hamburger{display:block}
+  .hero{height:400px}
+  .slide-moto{display:none}
+  .slide-content{padding:0 2rem;max-width:100%}
+  .about-inner{gap:2rem}
+  .about-layout{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr}
+  .modal-gal{grid-template-columns:1fr}
+  .modal-thumbs{flex-direction:row}
+  .modal-specs{grid-template-columns:1fr 1fr}
+  .stats-row{grid-template-columns:1fr}
+  .topbar{justify-content:center;text-align:center}
+  .topbar-left{flex-direction:column;gap:.3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📞 0209 706 420</span>
+    <span>✉️ austinabrefa@gmail.com</span>
+    <span>📍 Wenchi, Opposite GOIL Filling Station</span>
+    <span>🕐 Mon–Sat: 6:00AM – 8:00PM &nbsp;|&nbsp; <span style="color:#ff6b6b">Closed Sundays</span></span>
+  </div>
+  <div>
+    <a class="topbar-social" href="https://www.facebook.com/TAKYI-Augustine-Trading-Enterprise" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-badge">T</div>
+      <div class="logo-text-wrap">
+        <div class="logo-title">Takyi Augustine<br/>Trading Enterprise</div>
+        <div class="logo-sub">Wenchi, Bono Region · Ghana</div>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-list">
+        <li class="nav-item"><button class="nav-link active" onclick="showPage('home')">Home</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showPage('about')">About Us</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showPage('motorcycles')">Motorcycles</button></li>
+        <li class="nav-item">
+          <button class="nav-link" style="display:flex;align-items:center;gap:4px" onclick="showPage('services')">Services ▾</button>
+          <div class="dropdown">
+            <a onclick="showPage('products')">Products</a>
+            <a onclick="showPage('spareparts')">Spare Parts</a>
+            <a onclick="showPage('services')">Maintenance &amp; Repair</a>
+          </div>
+        </li>
+        <li class="nav-item"><button class="nav-link" onclick="showPage('branches')">Branches</button></li>
+        <li class="nav-item"><button class="nav-link" onclick="showPage('contact')">Contact Us</button></li>
+      </ul>
+    </nav>
+    <button class="header-cta" onclick="openWA('Hello Takyi Augustine Trading Enterprise! I would like to enquire about your services.')">💬 WhatsApp Us</button>
+    <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a onclick="showPage('home');document.getElementById('mobileNav').classList.remove('open')">Home</a>
+    <a onclick="showPage('about');document.getElementById('mobileNav').classList.remove('open')">About Us</a>
+    <a onclick="showPage('motorcycles');document.getElementById('mobileNav').classList.remove('open')">Motorcycles</a>
+    <a onclick="showPage('products');document.getElementById('mobileNav').classList.remove('open')">Products</a>
+    <a onclick="showPage('spareparts');document.getElementById('mobileNav').classList.remove('open')">Spare Parts</a>
+    <a onclick="showPage('services');document.getElementById('mobileNav').classList.remove('open')">Maintenance &amp; Repair</a>
+    <a onclick="showPage('branches');document.getElementById('mobileNav').classList.remove('open')">Branches</a>
+    <a onclick="showPage('contact');document.getElementById('mobileNav').classList.remove('open')">Contact Us</a>
+  </div>
+</header>
+
+<!-- ═══════ HOME ═══════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO SLIDER using Apsonic background images -->
+  <div class="hero">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image:url('https://apsonic-motogh.com/wp-content/uploads/2022/10/agrid.jpg')"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Wenchi · Ghana</div>
+        <h1 class="slide-h1">Takyi Augustine<br/><span>Trading Enterprise</span></h1>
+        <p class="slide-p">Your trusted motorcycle dealer and workshop in Wenchi — quality motorcycles, expert maintenance &amp; repair, genuine spare parts for over 20 years.</p>
+        <button class="slide-btn" onclick="showPage('motorcycles')">Browse Motorcycles</button>
+      </div>
+      <img class="slide-moto" src="https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-40-46-removebg-preview.png" alt="Motorcycle"/>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://apsonic-motogh.com/wp-content/uploads/2022/10/agrid.jpg')"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Expert Workshop</div>
+        <h1 class="slide-h1">Maintenance<br/>&amp; <span>Repair</span></h1>
+        <p class="slide-p">Professional motorcycle maintenance and repair by certified technicians. Fast turnaround, honest pricing, genuine parts.</p>
+        <button class="slide-btn" onclick="showPage('services')">Our Services</button>
+      </div>
+      <img class="slide-moto" src="https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-38-46-removebg-preview.png" alt="Motorcycle"/>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://apsonic-motogh.com/wp-content/uploads/2022/10/agrid.jpg')"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Genuine Parts</div>
+        <h1 class="slide-h1">Spare Parts &amp;<br/><span>Accessories</span></h1>
+        <p class="slide-p">Wide range of genuine spare parts and accessories for all major motorcycle brands — in stock and ready today.</p>
+        <button class="slide-btn" onclick="showPage('spareparts')">View Spare Parts</button>
+      </div>
+      <img class="slide-moto" src="https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-44-removebg-preview.png" alt="Tricycle"/>
+    </div>
+    <button class="slider-arrow prev" onclick="moveSlide(-1)">&#8592;</button>
+    <button class="slider-arrow next" onclick="moveSlide(1)">&#8594;</button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+
+  <!-- CAROUSEL with Apsonic bike images -->
+  <div class="carousel-section">
+    <div class="carousel-track" id="carouselTrack"></div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="tagline">Best Workshop in Wenchi</div>
+        <h2>Takyi Augustine<br/><span>Trading Enterprise</span></h2>
+        <p>Takyi Augustine Trading Enterprise has been serving Ghana for over <strong>20 years</strong>, providing quality motorcycles, genuine spare parts, and professional maintenance and repair services from Wenchi, opposite GOIL Filling Station.</p>
+        <p>We are committed to affordable, durable and quality service. Our experienced technicians handle all makes and models with precision and care.</p>
+        <button class="btn-view" style="padding:.75rem 1.8rem;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:.88rem;border-radius:5px" onclick="showPage('about')">Learn More About Us</button>
+      </div>
+      <div class="about-right">
+        <div class="sbox"><div class="sbox-icon">🏍️</div><div class="sbox-title">Sale of Motorcycles</div><div class="sbox-desc">Quality and durable motorcycles from leading brands at affordable prices.</div></div>
+        <div class="sbox"><div class="sbox-icon">🔧</div><div class="sbox-title">Maintenance &amp; Repair</div><div class="sbox-desc">Expert motorcycle maintenance and repair by certified mechanics.</div></div>
+        <div class="sbox"><div class="sbox-icon">🔩</div><div class="sbox-title">Spare Parts</div><div class="sbox-desc">Genuine spare parts for all major brands, always in stock.</div></div>
+        <div class="sbox"><div class="sbox-icon">🎽</div><div class="sbox-title">Accessories</div><div class="sbox-desc">Helmets, riding gear and all motorcycle accessories.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="services-section">
+    <div class="section-head">
+      <h2>Our <span>Services</span></h2>
+      <div class="underline"></div>
+      <p>Everything you need for your motorcycle — under one roof in Wenchi</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><div class="svc-icon">🏍️</div><div class="svc-title">Sale of Quality Motorcycles</div><div class="svc-desc">New and certified used motorcycles from Honda, Yamaha, Suzuki, Kawasaki and more — best prices in the Bono Region.</div></div>
+      <div class="svc-card"><div class="svc-icon">🔧</div><div class="svc-title">Motorcycle Maintenance</div><div class="svc-desc">Routine servicing, oil changes, brake checks, chain adjustments and full safety inspections to keep your bike at its best.</div></div>
+      <div class="svc-card"><div class="svc-icon">⚙️</div><div class="svc-title">Motorcycle Repair</div><div class="svc-desc">Engine overhauls, electrical repairs, tyre replacements and all mechanical repairs by experienced technicians.</div></div>
+      <div class="svc-card"><div class="svc-icon">🔩</div><div class="svc-title">Sale of Spare Parts</div><div class="svc-desc">Genuine spare parts for all motorcycle brands. Wide stock always available — and we can source what we don't have.</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED MOTORCYCLES -->
+  <div class="motos-section">
+    <div class="motos-inner">
+      <div class="section-head" style="text-align:left;margin-bottom:1.75rem">
+        <h2>Featured <span>Motorcycles</span></h2>
+        <div class="underline" style="margin:0.5rem 0 0"></div>
+      </div>
+      <div class="motos-grid" id="featGrid"></div>
+      <div style="text-align:center;margin-top:2rem">
+        <button class="btn-view" style="padding:.85rem 2.5rem;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:.9rem;border-radius:5px" onclick="showPage('motorcycles')">View All Motorcycles →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MOTORCYCLES ═══════ -->
+<div id="page-motorcycles" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>Motorcycles</span></div><h1>Motorcycles</h1><p>Browse our full inventory — new, used &amp; certified pre-owned</p></div></div>
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <input class="fi fi-search" id="fSearch" type="text" placeholder="🔍 Search brand or model…" oninput="applyFilters()"/>
+      <select class="fi" id="fBrand" onchange="applyFilters()"><option value="">All Brands</option><option>Honda</option><option>Yamaha</option><option>Suzuki</option><option>Kawasaki</option><option>TVS</option><option>Bajaj</option><option>Royal Enfield</option><option>KTM</option><option>Lifan</option><option>Haojue</option></select>
+      <select class="fi" id="fYear" onchange="applyFilters()"><option value="">All Years</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option></select>
+      <select class="fi" id="fFuel" onchange="applyFilters()"><option value="">All Fuel Types</option><option>Petrol</option><option>Electric</option></select>
+      <select class="fi" id="fTrans" onchange="applyFilters()"><option value="">All Transmissions</option><option>Manual</option><option>Automatic</option><option>Semi-Auto</option></select>
+      <select class="fi" id="fPrice" onchange="applyFilters()"><option value="">All Prices</option><option value="0-10000">Under GHS 10,000</option><option value="10000-30000">GHS 10,000–30,000</option><option value="30000-60000">GHS 30,000–60,000</option><option value="60000-999999">Above GHS 60,000</option></select>
+      <button class="fi-reset" onclick="resetFilters()">Reset</button>
+      <div class="fi-count" id="fCount"></div>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:2rem"><div class="motos-grid" id="motosGrid"></div></div>
+</div>
+
+<!-- ═══════ PRODUCTS ═══════ -->
+<div id="page-products" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; Services &gt; <span>Products</span></div><h1>Products</h1><p>We offer nothing below quality</p></div></div>
+  <div class="products-grid-page" id="productsGrid"></div>
+</div>
+
+<!-- ═══════ SPARE PARTS ═══════ -->
+<div id="page-spareparts" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; Services &gt; <span>Spare Parts</span></div><h1>Spare Parts &amp; Accessories</h1><p>Genuine parts for all major motorcycle brands — always in stock</p></div></div>
+  <div class="spare-parts-grid">
+    ${['Engine Parts','Gearbox Parts','Brake Pads & Discs','Tyres & Tubes','Batteries','Chains & Sprockets','Electrical Parts','Carburetors','Filters & Oils','Helmets','Riding Gear','Lighting Parts','Suspension Parts','Exhaust Systems','Handlebars','Seats & Covers'].map(p=>`<div class="spare-card"><div class="spare-card-icon">🔩</div><div class="spare-card-name">${p}</div><button class="spare-enq" onclick="openWA('Hello! I am looking for ${p}. Do you have it in stock?')">Enquire</button></div>`).join('')}
+  </div>
+</div>
+
+<!-- ═══════ SERVICES ═══════ -->
+<div id="page-services" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>Services</span></div><h1>Our Services</h1><p>Expert motorcycle maintenance, repair and more in Wenchi, Ghana</p></div></div>
+  <div style="max-width:1280px;margin:0 auto;padding:3rem 2rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem">
+      <div style="background:#fff;border:1px solid var(--lgrey);border-radius:8px;overflow:hidden">
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-06_10-20-25-1024x768.jpg" alt="Maintenance" style="width:100%;height:200px;object-fit:cover"/>
+        <div style="padding:1.5rem"><h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--black);margin-bottom:.6rem">🔧 Motorcycle Maintenance</h3><p style="font-size:.87rem;color:var(--dgrey);line-height:1.7">Full routine servicing including oil changes, brake inspection, chain lubrication, tyre pressure, electrical checks and complete safety assessments.</p></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--lgrey);border-radius:8px;overflow:hidden">
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-40-46-1024x732.jpg" alt="Repair" style="width:100%;height:200px;object-fit:cover"/>
+        <div style="padding:1.5rem"><h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--black);margin-bottom:.6rem">⚙️ Motorcycle Repair</h3><p style="font-size:.87rem;color:var(--dgrey);line-height:1.7">Engine overhauls, gearbox repairs, electrical fault diagnosis, carburetor cleaning, suspension repairs and all mechanical faults handled by our team.</p></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--lgrey);border-radius:8px;overflow:hidden">
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-40-28-removebg-preview.png" alt="Sales" style="width:100%;height:200px;object-fit:contain;background:var(--off);padding:1rem"/>
+        <div style="padding:1.5rem"><h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--black);margin-bottom:.6rem">🏍️ Motorcycle Sales</h3><p style="font-size:.87rem;color:var(--dgrey);line-height:1.7">New and certified pre-owned motorcycles from all major brands. Quality guaranteed, prices negotiable.</p></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--lgrey);border-radius:8px;overflow:hidden">
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/10/AP125-30III.png" alt="Parts" style="width:100%;height:200px;object-fit:contain;background:var(--off);padding:1rem"/>
+        <div style="padding:1.5rem"><h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--black);margin-bottom:.6rem">🔩 Spare Parts &amp; Accessories</h3><p style="font-size:.87rem;color:var(--dgrey);line-height:1.7">Genuine spare parts for all major brands always in stock. Helmets, riding gear, tyres, batteries, chains and all motorcycle accessories.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ BRANCHES ═══════ -->
+<div id="page-branches" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>Branches</span></div><h1>Our Branches</h1><p>Main office in Wenchi — with branches across Ghana</p></div></div>
+  <div style="max-width:1280px;margin:0 auto;padding:3rem 2rem"><div class="branches-grid" id="branchPageGrid"></div></div>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<div id="page-about" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>About Us</span></div><h1>About Us</h1><p>Over 20 years of trusted motorcycle services in Ghana</p></div></div>
+  <div class="about-wrap">
+    <div class="about-layout">
+      <div class="about-imgs">
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-06_10-20-25-1024x768.jpg" alt="Workshop"/>
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-40-28-removebg-preview.png" alt="Motorcycle"/>
+        <img src="https://apsonic-motogh.com/wp-content/uploads/2022/10/Z-ONE170.png" alt="Motorcycle"/>
+      </div>
+      <div class="about-text">
+        <h2>About <span>Takyi Augustine<br/>Trading Enterprise</span></h2>
+        <p>Takyi Augustine Trading Enterprise was established in Wenchi, Bono Region, Ghana over <strong>20 years ago</strong>. From humble beginnings, we have grown into one of the most trusted motorcycle businesses in the Bono Region.</p>
+        <p>Our business is built on three core pillars: the <strong>sale of quality motorcycles</strong>, professional <strong>maintenance and repair</strong>, and supply of <strong>genuine spare parts and accessories</strong>.</p>
+        <p>Located opposite the GOIL Filling Station in Wenchi, our main office is easily accessible to customers across the Bono Region and all of Ghana.</p>
+        <blockquote style="border-left:4px solid var(--red);padding:.75rem 1.25rem;background:var(--off);border-radius:0 6px 6px 0;font-style:italic;font-size:.9rem;color:var(--dgrey);margin:1rem 0">"Affordable, Quality &amp; Durable — that is our promise to every customer."</blockquote>
+        <button class="btn-view" style="padding:.8rem 2rem;font-family:'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;border-radius:5px" onclick="showPage('contact')">Contact Us</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-box-n">20+</div><div class="stat-box-l">Years in Business</div></div>
+      <div class="stat-box"><div class="stat-box-n">5,000+</div><div class="stat-box-l">Happy Customers</div></div>
+      <div class="stat-box"><div class="stat-box-n">10+</div><div class="stat-box-l">Branches Nationwide</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<div id="page-contact" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>Contact Us</span></div><h1>Contact Us</h1><p>Mon–Sat: 6:00 AM – 8:00 PM | Closed Sundays</p></div></div>
+  <div class="contact-wrap">
+    <div>
+      <div class="contact-col">
+        <h3>Get In Touch</h3>
+        <div class="c-info-item"><div class="c-info-icon">📞</div><div><div class="c-info-label">Phone</div><div class="c-info-val"><a href="tel:0209706420">0209 706 420</a></div></div></div>
+        <div class="c-info-item"><div class="c-info-icon">💬</div><div><div class="c-info-label">WhatsApp</div><div class="c-info-val"><a href="https://wa.me/233209706420" target="_blank">0209 706 420</a></div></div></div>
+        <div class="c-info-item"><div class="c-info-icon">✉️</div><div><div class="c-info-label">Email</div><div class="c-info-val"><a href="mailto:austinabrefa@gmail.com">austinabrefa@gmail.com</a></div></div></div>
+        <div class="c-info-item"><div class="c-info-icon">📍</div><div><div class="c-info-label">Address</div><div class="c-info-val">Opposite GOIL Filling Station<br/>Wenchi, Bono Region, Ghana</div></div></div>
+        <div class="c-info-item"><div class="c-info-icon">📘</div><div><div class="c-info-label">Facebook</div><div class="c-info-val"><a href="https://www.facebook.com/TAKYI-Augustine-Trading-Enterprise" target="_blank">TAKYI Augustine Trading Enterprise</a></div></div></div>
+        <button class="wa-cta" onclick="openWA('Hello Takyi Augustine Trading Enterprise! I would like to enquire about your services.')">💬 Chat on WhatsApp</button>
+      </div>
+      <div class="contact-col" style="margin-top:1.5rem">
+        <h3>Opening Hours</h3>
+        <div class="hours-table">
+          <div class="hr"><span class="hr-day">Monday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day">Tuesday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day">Wednesday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day">Thursday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day">Friday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day">Saturday</span><span class="hr-time">6:00 AM – 8:00 PM</span></div>
+          <div class="hr"><span class="hr-day" style="color:var(--red)">Sunday</span><span class="hr-closed">Closed</span></div>
+        </div>
+        <div style="background:#fff3f3;border:1px solid rgba(192,0,10,.2);border-radius:5px;padding:.85rem;margin-top:1rem;font-size:.82rem;color:var(--red)">⚠️ We do <strong>not</strong> operate on Sundays.</div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-col">
+        <h3>Send a Message</h3>
+        <div class="contact-form">
+          <input id="cName" placeholder="Your Full Name"/>
+          <input id="cPhone" placeholder="Your Phone Number"/>
+          <input id="cSubject" placeholder="Subject"/>
+          <textarea id="cMsg" placeholder="Your message…"></textarea>
+          <button class="submit-btn" onclick="sendMsg()">Send via WhatsApp 💬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LOCATION ═══════ -->
+<div id="page-location" class="page">
+  <div class="pg-header"><div class="pg-header-inner"><div class="breadcrumb">Home &gt; <span>Location</span></div><h1>Our Location</h1><p>Wenchi, opposite GOIL Filling Station, Bono Region, Ghana</p></div></div>
+  <div class="loc-wrap">
+    <div class="loc-hq">
+      <div style="flex:1">
+        <div class="loc-hq-badge">🏢 Main Office — Headquarters</div>
+        <div class="loc-hq-name">Takyi Augustine Trading Enterprise</div>
+        <div class="loc-hq-addr">📍 Opposite GOIL Filling Station, Wenchi, Bono Region, Ghana</div>
+        <div class="loc-hq-meta">📞 0209 706 420 &nbsp;·&nbsp; 🕐 Mon–Sat: 6:00 AM – 8:00 PM &nbsp;·&nbsp; <span style="color:var(--red)">Closed Sundays</span></div>
+        <div class="loc-hq-actions">
+          <button class="btn-dir" onclick="getDir(7.7419,-2.1019,'Wenchi Main Office')">🗺️ Get Directions</button>
+          <a class="btn-dir-outline" href="https://maps.google.com/?q=Wenchi,+Bono+Region,+Ghana" target="_blank">🌐 Open in Google Maps</a>
+          <button class="btn-dir-outline" onclick="openWA('Hello! I need directions to Takyi Augustine Trading Enterprise. Opposite GOIL Filling Station, Wenchi, Bono Region.')">💬 WhatsApp for Directions</button>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126914!2d-2.1019!3d7.7419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdb8f4bbd38ca97%3A0x7e4ad16df7c2a6df!2sWenchi%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="branches-title">Our Branches Across Ghana</div>
+    <div class="branches-grid" id="locBranchGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-topbar"><h3 id="modalTitle">Motorcycle Details</h3><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <div class="modal-gal" id="modalGal"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- AI WIDGET -->
+<button class="ai-toggle" onclick="toggleAI()">🤖 Ask AI</button>
+<div class="ai-box" id="aiBox">
+  <div class="ai-head">
+    <div class="ai-head-l"><div class="ai-av">🤖</div><div><div class="ai-name">Takyi AI Assistant</div><div class="ai-status">● Online</div></div></div>
+    <button class="ai-xbtn" onclick="toggleAI()">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs"><div class="amsg bot">👋 Hello! Welcome to Takyi Augustine Trading Enterprise. I can help with motorcycle prices, services, spare parts, hours and location. How can I help?</div></div>
+  <div class="ai-qrs">
+    <button class="ai-qr" onclick="aiQ('What motorcycles do you have?')">Available bikes?</button>
+    <button class="ai-qr" onclick="aiQ('Do you do repairs?')">Repairs?</button>
+    <button class="ai-qr" onclick="aiQ('Where are you located?')">Location?</button>
+    <button class="ai-qr" onclick="aiQ('Opening hours?')">Hours?</button>
+    <button class="ai-qr" onclick="aiQ('Do you sell spare parts?')">Spare parts?</button>
+  </div>
+  <div class="ai-inp-row">
+    <input class="ai-inp" id="aiInput" placeholder="Type your question…" onkeydown="if(event.key==='Enter')sendAI()"/>
+    <button class="ai-send" onclick="sendAI()">➤</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-about footer-col">
+      <h4>About Us</h4>
+      <p>Takyi Augustine Trading Enterprise — your trusted motorcycle dealer and workshop in Wenchi, Bono Region, Ghana. Quality motorcycles, expert maintenance &amp; repair, and genuine spare parts for over 20 years.</p>
+      <a class="footer-fb" href="https://www.facebook.com/TAKYI-Augustine-Trading-Enterprise" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        TAKYI Augustine Trading Enterprise
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('contact')">Contact Us</a></li>
+        <li><a onclick="showPage('branches')">Branches</a></li>
+        <li><a onclick="showPage('products')">Products</a></li>
+        <li><a onclick="showPage('spareparts')">Spare Parts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item"><span class="icon">📍</span><span>Opposite GOIL Filling Station, Wenchi, Bono Region, Ghana</span></div>
+      <div class="footer-contact-item"><span class="icon">📞</span><span>0209 706 420</span></div>
+      <div class="footer-contact-item"><span class="icon">✉️</span><span>austinabrefa@gmail.com</span></div>
+      <div class="footer-contact-item"><span class="icon">🕐</span><span>Mon–Sat: 6:00 AM – 8:00 PM<br/><span style="color:#ff6b6b;font-size:.8rem">Closed Sundays</span></span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright &copy; 2026 Takyi Augustine Trading Enterprise | Wenchi, Bono Region, Ghana</div>
+</footer>
+
+<script>
+/* ══════════════ APSONIC IMAGE POOL ══════════════ */
+const APSONIC_IMGS = [
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-40-46-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-38-46-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-40-51-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-44-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-09-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-18-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-39-02-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-41-50-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-41-44-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-38-13-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/Z-ONE170.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP125-30III.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZK-Tricycle.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP175ZH-Tricycle.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZH-Q7-Tricycle.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZH-250-Tricycle.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP200ZH-A-Tricycle.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-39-30-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-43-19-removebg-preview.png',
+  'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-41-01-removebg-preview.png',
+];
+
+/* PRODUCTS using Apsonic images */
+const PRODUCTS = [
+  {name:'AP20', img:'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-06_10-20-25.jpg'},
+  {name:'AP38', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-39-02-removebg-preview.png'},
+  {name:'AP110', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-40-51-removebg-preview.png'},
+  {name:'Z-ONE 170', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/Z-ONE170.png'},
+  {name:'AP125-30III', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP125-30III.png'},
+  {name:'AP150ZK Tricycle', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZK-Tricycle.png'},
+  {name:'AP175ZH Tricycle', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP175ZH-Tricycle.png'},
+  {name:'AP150ZH-Q7 Tricycle', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZH-Q7-Tricycle.png'},
+  {name:'AP150ZH-250 Tricycle', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP150ZH-250-Tricycle.png'},
+  {name:'AP200ZH-A Tricycle', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/AP200ZH-A-Tricycle.png'},
+  {name:'Model AP-1', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-09-removebg-preview.png'},
+  {name:'Model AP-2', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-42-18-removebg-preview.png'},
+  {name:'Model AP-3', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-40-46-removebg-preview.png'},
+  {name:'Model AP-4', img:'https://apsonic-motogh.com/wp-content/uploads/2022/10/photo_2022-09-03_11-38-46-removebg-preview.png'},
+  {name:'Model AP-5', img:'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-39-30-removebg-preview.png'},
+  {name:'Model AP-6', img:'https://apsonic-motogh.com/wp-content/uploads/2022/09/photo_2022-09-03_11-43-19-removebg-preview.png'},
+];
+
+/* ══════════════ EDITABLE BRANCHES ══════════════ */
+const BRANCHES = [
+  {city:'Wenchi',region:'Bono Region',addr:'Opposite GOIL Filling Station, Wenchi',lat:7.7419,lng:-2.1019,main:true},
+  {city:'Branch City 2',region:'Region 2',addr:'Enter branch address here',lat:6.6885,lng:-1.6244,main:false},
+  {city:'Branch City 3',region:'Region 3',addr:'Enter branch address here',lat:5.5600,lng:-0.2057,main:false},
+  {city:'Branch City 4',region:'Region 4',addr:'Enter branch address here',lat:9.4008,lng:-0.8393,main:false},
+  {city:'Branch City 5',region:'Region 5',addr:'Enter branch address here',lat:7.3349,lng:-2.3266,main:false},
+  {city:'Branch City 6',region:'Region 6',addr:'Enter branch address here',lat:5.1053,lng:-1.2466,main:false},
+  {city:'Branch City 7',region:'Region 7',addr:'Enter branch address here',lat:7.5876,lng:-2.0082,main:false},
+  {city:'Branch City 8',region:'Region 8',addr:'Enter branch address here',lat:10.0601,lng:-2.5099,main:false},
+  {city:'Branch City 9',region:'Region 9',addr:'Enter branch address here',lat:6.8394,lng:0.2340,main:false},
+  {city:'Branch City 10',region:'Region 10',addr:'Enter branch address here',lat:6.0935,lng:-0.2557,main:false},
+];
+
+function getDir(lat,lng,name){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      p=>window.open(`https://www.google.com/maps/dir/${p.coords.latitude},${p.coords.longitude}/${lat},${lng}`,'_blank'),
+      ()=>window.open(`https://www.google.com/maps/dir//${lat},${lng}`,'_blank')
+    );
+  }else window.open(`https://www.google.com/maps/dir//${lat},${lng}`,'_blank');
+}
+
+function renderBranches(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=BRANCHES.map(b=>`<div class="branch-card${b.main?' hq':''}">${b.main?'<div class="branch-hq-tag">🏢 HQ</div>':''}<div class="branch-city">${b.city}</div><div class="branch-addr">${b.addr}</div><div class="branch-region">${b.region}</div><button class="btn-branch-dir" onclick="getDir(${b.lat},${b.lng},'${b.city}')">🗺️ Get Directions</button></div>`).join('');
+}
+
+/* PAGE NAV */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const map={home:0,about:1,motorcycles:2,services:3,branches:4,contact:5};
+  const links=document.querySelectorAll('.nav-link');
+  if(map[id]!==undefined&&links[map[id]])links[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='motorcycles')renderMotos();
+  if(id==='branches')renderBranches('branchPageGrid');
+  if(id==='location')renderBranches('locBranchGrid');
+  if(id==='products')renderProducts();
+}
+
+/* HERO SLIDER */
+let si=0;
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('sliderDots');
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsEl.appendChild(d);});
+function goSlide(n){slides[si].classList.remove('active');dotsEl.children[si].classList.remove('active');si=(n+slides.length)%slides.length;slides[si].classList.add('active');dotsEl.children[si].classList.add('active');}
+function moveSlide(d){goSlide(si+d);}
+setInterval(()=>moveSlide(1),5000);
+
+/* CAROUSEL with Apsonic images */
+const track=document.getElementById('carouselTrack');
+const carImgs=[...APSONIC_IMGS,...APSONIC_IMGS];
+carImgs.forEach(src=>{const d=document.createElement('div');d.className='car-item';const img=document.createElement('img');img.src=src;img.loading='lazy';d.appendChild(img);track.appendChild(d);});
+
+/* PRODUCTS PAGE */
+function renderProducts(){
+  const el=document.getElementById('productsGrid');if(!el)return;
+  el.innerHTML=PRODUCTS.map(p=>`<div class="product-card-pg"><img src="${p.img}" alt="${p.name}"/><div class="pc-name">${p.name}</div><button class="pc-btn" onclick="openWA('Hello! I am interested in the ${p.name}. Can you tell me more about it?')">Enquire Now</button></div>`).join('');
+}
+
+/* MOTORCYCLE DATA */
+const BRANDS=['Honda','Yamaha','Suzuki','Kawasaki','TVS','Bajaj','Royal Enfield','KTM','Lifan','Haojue'];
+const MODELS={Honda:['CB125F','CB150R','CB300R','XR150L','CRF300L','Africa Twin','CBR500R','Shine SP','Unicorn 160','Hornet 2.0'],Yamaha:['YBR125','FZ-S V3','MT-15','R15 V4','XT250','Fascino 125','Saluto 125','SZ-RR','YZF-R3','NMAX 155'],Suzuki:['GS150R','Gixxer 150','Gixxer SF 250','Burgman 125','V-Strom 250','DR200SE','GSX-S150','GSX-R600','Avenis 125','Access 125'],Kawasaki:['KLX150BF','Z400','Ninja 400','Versys-X 300','W175','KSR Pro','KX85','KLX230R','Z650','Z900RS'],TVS:['Apache RTR 160','Star City Plus','Radeon','Sport','Jupiter 125','Ntorq 125','Raider 125','Apache 200 4V','XL100','Ronin 225'],Bajaj:['Pulsar 150','Pulsar NS200','CT100','Discover 125','Avenger Street','Dominar 400','Platina 110','RS 200','Chetak EV','Pulsar F250'],'Royal Enfield':['Classic 350','Bullet 350','Meteor 350','Himalayan 411','Hunter 350','Thunderbird X','Interceptor 650','Continental GT 650','Scram 411','Super Meteor 650'],KTM:['Duke 125','Duke 200','Duke 390','RC 200','RC 390','Adventure 250','Adventure 390','EXC 250F','SX 125','Enduro 690'],Lifan:['KPR 150','KPT 200','LF150-B','SR200','LF250 GY','KPS 200','V16S','LF125','X-Pect 150','Runner 150'],Haojue:['DR160S','HJ125K','HJ150-23','DK150','UM 125T','TR150','HJ125T','UFO 150','GN125H','EN125-3E']};
+const FUELS=['Petrol','Petrol','Petrol','Petrol','Petrol','Electric'];
+const TRANS=['Manual','Manual','Manual','Automatic','Semi-Auto'];
+const CONDS=['Brand New','Brand New','Brand New','Certified Pre-Owned','Used'];
+const COLORS=['Midnight Black','Candy Red','Pearl White','Racing Blue','Matte Grey','Sunset Orange','Forest Green','Chrome Silver','Matte Black','Metallic Blue'];
+const FEATS=['LED Headlights','Digital Speedometer','USB Charging','ABS Brakes','Alloy Wheels','Front Disc Brake','Rear Disc Brake','Fuel Injection','Tubeless Tyres','Rear Carrier','Telescopic Forks','Mono Shock','Engine Kill Switch','GPS Tracker','Alarm System','Hydraulic Brakes'];
+function h(s,m){return(s*2654435761>>>0)%m}
+
+const ALL=[];
+for(let i=1;i<=500;i++){
+  const brand=BRANDS[h(i*3,BRANDS.length)];
+  const ml=MODELS[brand];
+  const model=ml[h(i*7,ml.length)];
+  const year=2017+h(i*11,8);
+  const price=5000+h(i*13,90000);
+  const cond=CONDS[h(i*29,CONDS.length)];
+  const miles=cond==='Brand New'?0:h(i*17,80000);
+  const fuel=FUELS[h(i*19,FUELS.length)];
+  const trans=TRANS[h(i*23,TRANS.length)];
+  const color=COLORS[h(i*31,COLORS.length)];
+  const pi=h(i*37,APSONIC_IMGS.length);
+  const fc=3+h(i*47,5);
+  const feats=[];
+  for(let f=0;f<fc;f++){const fi=FEATS[h(i*53+f*9,FEATS.length)];if(!feats.includes(fi))feats.push(fi);}
+  const badge=i<=10?'hot':i<=30?'new':cond==='Certified Pre-Owned'?'cert':null;
+  ALL.push({id:i,brand,model,year,price,mileage:miles,fuel,trans,cond,color,badge,feats,
+    photos:[APSONIC_IMGS[pi],APSONIC_IMGS[(pi+1)%APSONIC_IMGS.length],APSONIC_IMGS[(pi+2)%APSONIC_IMGS.length],APSONIC_IMGS[(pi+3)%APSONIC_IMGS.length]],
+    desc:`The ${year} ${brand} ${model} is a ${cond.toLowerCase()} motorcycle in ${color}. ${fuel==='Electric'?'Electric motor':'Reliable petrol engine'} with ${trans.toLowerCase()} gearbox. Perfect for ${h(i*59,2)===0?'daily commuting':'touring and adventure'}. Known for durability and value across Ghana.`
+  });
+}
+
+function cardHTML(m){
+  const bdg=m.badge?`<div class="mcard-badge">${m.badge==='hot'?'🔥 Hot':m.badge==='new'?'✨ New':'✅ Certified'}</div>`:'';
+  return`<div class="mcard" onclick="openModal(${m.id})"><div class="mcard-img"><img src="${m.photos[0]}" alt="${m.brand} ${m.model}" loading="lazy"/>${bdg}<div class="mcard-price">GHS ${m.price.toLocaleString()}</div></div><div class="mcard-body"><div class="mcard-name">${m.year} ${m.brand} ${m.model}</div><div class="mcard-specs"><div class="mcs">📅 <strong>${m.year}</strong></div><div class="mcs">⛽ <strong>${m.fuel}</strong></div><div class="mcs">⚙️ <strong>${m.trans}</strong></div><div class="mcs">🛣 <strong>${m.mileage===0?'0 km':m.mileage.toLocaleString()+' km'}</strong></div><div class="mcs">✅ <strong>${m.cond}</strong></div><div class="mcs">🎨 <strong>${m.color}</strong></div></div><div class="mcard-foot"><button class="btn-view" onclick="event.stopPropagation();openModal(${m.id})">View Details</button><button class="btn-wa-sm" onclick="event.stopPropagation();openWA('Hi! Interested in ${m.year} ${m.brand} ${m.model} at GHS ${m.price.toLocaleString()}. Available?')">💬</button></div></div></div>`;
+}
+
+function renderFeatured(){document.getElementById('featGrid').innerHTML=ALL.slice(0,6).map(cardHTML).join('');}
+function renderMotos(){applyFilters();}
+function applyFilters(){
+  const q=(document.getElementById('fSearch')||{value:''}).value.toLowerCase();
+  const brand=(document.getElementById('fBrand')||{value:''}).value;
+  const year=(document.getElementById('fYear')||{value:''}).value;
+  const fuel=(document.getElementById('fFuel')||{value:''}).value;
+  const trans=(document.getElementById('fTrans')||{value:''}).value;
+  const pv=(document.getElementById('fPrice')||{value:''}).value;
+  const res=ALL.filter(m=>{
+    if(q&&!`${m.brand} ${m.model} ${m.year}`.toLowerCase().includes(q))return false;
+    if(brand&&m.brand!==brand)return false;
+    if(year&&m.year!=year)return false;
+    if(fuel&&m.fuel!==fuel)return false;
+    if(trans&&m.trans!==trans)return false;
+    if(pv){const[lo,hi]=pv.split('-').map(Number);if(m.price<lo||m.price>hi)return false;}
+    return true;
+  });
+  const g=document.getElementById('motosGrid');const c=document.getElementById('fCount');
+  if(g)g.innerHTML=res.map(cardHTML).join('');
+  if(c)c.textContent=`${res.length} motorcycle${res.length!==1?'s':''} found`;
+}
+function resetFilters(){['fBrand','fYear','fFuel','fTrans','fPrice'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const s=document.getElementById('fSearch');if(s)s.value='';applyFilters();}
+
+/* MODAL */
+let curM=null;
+function openModal(id){
+  const m=ALL.find(x=>x.id===id);if(!m)return;curM=m;
+  document.getElementById('modalTitle').textContent=`${m.year} ${m.brand} ${m.model}`;
+  document.getElementById('modalGal').innerHTML=`<div class="modal-main-img"><img src="${m.photos[0]}" id="mMain" alt="${m.brand}"/></div><div class="modal-thumbs">${m.photos.map((p,i)=>`<div class="modal-thumb${i===0?' on':''}" onclick="swPic(${i})"><img src="${p}"/></div>`).join('')}</div>`;
+  document.getElementById('modalBody').innerHTML=`<div class="modal-name">${m.year} ${m.brand} ${m.model}</div><div class="modal-price">GHS ${m.price.toLocaleString()}</div><div class="modal-specs"><div class="msp"><div class="msp-l">Brand</div><div class="msp-v">${m.brand}</div></div><div class="msp"><div class="msp-l">Model</div><div class="msp-v">${m.model}</div></div><div class="msp"><div class="msp-l">Year</div><div class="msp-v">${m.year}</div></div><div class="msp"><div class="msp-l">Mileage</div><div class="msp-v">${m.mileage===0?'0 km':m.mileage.toLocaleString()+' km'}</div></div><div class="msp"><div class="msp-l">Fuel</div><div class="msp-v">${m.fuel}</div></div><div class="msp"><div class="msp-l">Transmission</div><div class="msp-v">${m.trans}</div></div><div class="msp"><div class="msp-l">Condition</div><div class="msp-v">${m.cond}</div></div><div class="msp"><div class="msp-l">Color</div><div class="msp-v">${m.color}</div></div></div><div class="modal-stitle">Description</div><p class="modal-desc-text">${m.desc}</p><div class="modal-stitle">Features</div><div class="modal-tags">${m.feats.map(f=>`<span class="mtag">✓ ${f}</span>`).join('')}</div><div class="modal-stitle">Seller</div><div class="modal-seller"><div class="sell-logo">T</div><div style="flex:1"><div class="sell-name">Takyi Augustine Trading Enterprise</div><div class="sell-phone">📞 0209 706 420 · Wenchi, Bono Region</div></div><button class="btn-wa-lg" onclick="openWA('Hello! Interested in ${m.year} ${m.brand} ${m.model} at GHS ${m.price.toLocaleString()}. Available?')">💬 WhatsApp</button><button class="btn-call-lg" onclick="window.location.href='tel:0209706420'">📞 Call</button></div>`;
+  document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';
+}
+function swPic(i){document.getElementById('mMain').src=curM.photos[i];document.querySelectorAll('.modal-thumb').forEach((t,j)=>t.classList.toggle('on',j===i));}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+
+/* WHATSAPP */
+function openWA(msg){window.open('https://wa.me/233209706420?text='+encodeURIComponent(msg),'_blank');}
+function sendMsg(){const n=document.getElementById('cName').value||'Customer';const p=document.getElementById('cPhone').value||'N/A';const s=document.getElementById('cSubject').value||'Enquiry';const m=document.getElementById('cMsg').value||'I need more info.';openWA(`Hello Takyi Augustine Trading Enterprise!\n\nName: ${n}\nPhone: ${p}\nSubject: ${s}\nMessage: ${m}`);}
+
+/* AI */
+let aiOpen=false;
+function toggleAI(){aiOpen=!aiOpen;document.getElementById('aiBox').classList.toggle('open',aiOpen);}
+function aiQ(t){document.getElementById('aiInput').value=t;sendAI();}
+function sendAI(){const inp=document.getElementById('aiInput');const msg=inp.value.trim();if(!msg)return;addMsg(msg,'user');inp.value='';setTimeout(()=>addMsg(aiReply(msg),'bot'),500+Math.random()*400);}
+function addMsg(t,c){const d=document.createElement('div');d.className=`amsg ${c}`;d.textContent=t;const el=document.getElementById('aiMsgs');el.appendChild(d);el.scrollTop=el.scrollHeight;}
+function aiReply(q){
+  q=q.toLowerCase();
+  if(q.includes('repair')||q.includes('fix')||q.includes('mainten'))return'Yes! We offer full motorcycle maintenance and repair at our Wenchi workshop. Engine overhauls, electrical, brakes, oil changes and more. Visit Mon–Sat, 6AM–8PM or call 0209 706 420.';
+  if(q.includes('cheap')||q.includes('budget')||q.includes('afford')){const c=ALL.filter(m=>m.price<15000).slice(0,3);return`Our most affordable bikes start from GHS ${Math.min(...c.map(m=>m.price)).toLocaleString()}. E.g. ${c[0].brand} ${c[0].model} (GHS ${c[0].price.toLocaleString()}). Use the filter on our Motorcycles page!`;}
+  if(q.includes('part')||q.includes('spare')||q.includes('accessor'))return'Yes! Genuine spare parts and accessories for Honda, Yamaha, Suzuki, Kawasaki and all brands. Visit our Wenchi shop or call 0209 706 420.';
+  if(q.includes('locat')||q.includes('where')||q.includes('address'))return'We are at Wenchi, opposite GOIL Filling Station, Bono Region, Ghana. Click "Location" in the menu to get directions from your current location!';
+  if(q.includes('hour')||q.includes('open')||q.includes('time')||q.includes('sunday'))return'Open Monday to Saturday, 6:00 AM to 8:00 PM. CLOSED on Sundays. No appointment needed — walk in anytime!';
+  if(q.includes('phone')||q.includes('contact')||q.includes('call'))return'📞 Call or WhatsApp: 0209 706 420\n✉️ austinabrefa@gmail.com\nOpen Mon–Sat, 6AM–8PM.';
+  if(q.includes('price')||q.includes('cost')||q.includes('how much'))return'Prices range from GHS 5,000 to over GHS 90,000 depending on brand, model and condition. Filter by price on our Motorcycles page!';
+  if(q.includes('facebook')||q.includes('social'))return'Find us on Facebook: TAKYI Augustine Trading Enterprise. That is our only social media page!';
+  for(const b of BRANDS){if(q.includes(b.toLowerCase())){const bm=ALL.filter(m=>m.brand===b);return`We stock ${bm.length} ${b} motorcycles! Prices from GHS ${Math.min(...bm.map(m=>m.price)).toLocaleString()} to GHS ${Math.max(...bm.map(m=>m.price)).toLocaleString()}. Filter by ${b} on our Motorcycles page!`;}}
+  return'Thank you! 🏍️ I can help with:\n• Motorcycle prices & availability\n• Maintenance & repair services\n• Spare parts & accessories\n• Location & opening hours\n\nCall: 0209 706 420 (Mon–Sat, 6AM–8PM)';
+}
+
+/* INIT */
+renderFeatured();
+renderBranches('branchPageGrid');
+renderProducts();
+</script>
+</body>
+</html>
